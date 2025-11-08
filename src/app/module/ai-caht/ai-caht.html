@@ -1,0 +1,35 @@
+<div class="container-fluid">
+  <div class="row d-flex align-items-center justify-content-center">
+    <div class="chat-container">
+
+      <div class="chat-history" #chatHistory>
+        @for (msg of chatMessages; track $index) {
+        <div class="message" [ngClass]="{'user': msg.isUser, 'ai': !msg.isUser}">
+      <div class="bubble" [innerHTML]="msg.text | newLine"></div>
+    </div>
+        }
+      </div>
+
+      <div class="input-area">
+        <input
+          [(ngModel)]="question"
+          type="text"
+          placeholder="Enter your Question..."
+          class="message-input"
+          (keyup.enter)="sendMessage()"
+          [disabled]="isLoading">
+        <button
+          (click)="sendMessage()"
+          class="send-btn"
+          [disabled]="isLoading || !question.trim()">
+          @if(!isLoading) {
+          <span> send </span>
+          }
+          @if(isLoading) {
+          <span> sending ... </span>
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
